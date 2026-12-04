@@ -1,8 +1,6 @@
 ## 背景
 
-在 `TwoStagePDRouter` 两阶段 P/D 分离架构下，请求经 Recipe 预处理与可选 Global KV 前缀查询后，先发往 Prefill（P）实例执行预填充并返回首 token 与 `kv_transfer_params`，再由 Router 晚选 Decode（D）实例拉取 KV 缓存并持续解码。
-
-当前 Router 采用主动 Push 模式：结合 `/load` 负载快照、代价模型 `cost(q, c)` 与 `QuotaAwarePolicy` 立即挑选 P/D 实例并转发，请求不在 Router 侧按长度分档排队。
+在 `TwoStagePDRouter` 两阶段 P/D 分离架构下，请求经 Recipe 预处理与可选 Global KV 前缀查询后，先发往 Prefill（P）实例执行预填充并返回首 token 与 `kv_transfer_params`，再由 Router 晚选 Decode（D）实例拉取 KV 缓存并持续解码。过程中当前 Router 采用主动 Push 模式：结合 `/load` 负载快照、代价模型 `cost(q, c)` 与 `QuotaAwarePolicy` 立即挑选 P/D 实例并转发，请求不在 Router 侧按长度分档排队。
 
 ## 5W1H分析
 
